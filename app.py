@@ -51,7 +51,6 @@ if st.button("Translate", type="primary"):
         source_code = languages[source_lang_name]
         target_code = languages[target_lang_name]
         try:
-            # First try MyMemoryTranslator (no rate-limit issues)
             translated_text = MyMemoryTranslator(
                 source=mymemory_codes[source_code],
                 target=mymemory_codes[target_code]
@@ -60,7 +59,6 @@ if st.button("Translate", type="primary"):
             st.success(translated_text)
         except Exception:
             try:
-                # Fallback to GoogleTranslator
                 translated_text = GoogleTranslator(
                     source=source_code,
                     target=target_code
